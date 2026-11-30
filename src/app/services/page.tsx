@@ -7,6 +7,7 @@ import CpHomeProducts from "../components/cp-home-products";
 import CpHomeApproach from "../components/cp-home-approach";
 import CpHomeContact from "../components/cp-home-contact";
 import CpFooter from "../components/cp-footer";
+import CpQualityOfWork from "../components/cp-quality-of-work";
 
 export const metadata: Metadata = {
     title: "Metal Fabrication, Railings & Gates | Majestic Metal Works",
@@ -28,6 +29,7 @@ export default function ServicesPage() {
                     imageSrc="/images/your-services-banner2.jpg"
                     imageAlt="Architectural metalwork and modern glass railing"
                 />
+                <CpQualityOfWork />
                 <CpHomeApproach />
                 <CpHomeProducts showAllCategories />
                 

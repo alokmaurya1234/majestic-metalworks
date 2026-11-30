@@ -6,6 +6,7 @@ import CpPageBanner from "../components/cp-page-banner";
 import CpHomeAbout from "../components/cp-home-about";
 import CpHomeApproach from "../components/cp-home-approach";
 import CpFooter from "../components/cp-footer";
+import CpAboutJourney from "../components/cp-about-journey";
 
 export const metadata: Metadata = {
   title: "About Us | Majestic Metal Works, Jalandhar",
@@ -28,7 +29,7 @@ export default function AboutPage() {
           imageAlt="Architectural glass railing by Majestic Metal Works"
           imagePosition="center"
         />
-
+        <CpAboutJourney />
         {/* Company Introduction */}
         <CpHomeAbout />
 

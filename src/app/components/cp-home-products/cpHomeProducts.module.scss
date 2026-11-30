@@ -1,6 +1,6 @@
+
 .productsSection {
   padding-block: clamp(65px, 8vw, 110px);
-
   background: var(--color-charcoal);
   color: var(--color-white);
 
@@ -13,7 +13,6 @@
     grid-template-columns: 1.1fr 0.9fr;
     align-items: end;
     gap: 40px;
-
     margin-bottom: 42px;
   }
 
@@ -21,9 +20,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-
     margin-bottom: 18px;
-
     color: var(--color-orange);
     font-family: var(--font-body);
     font-size: 11px;
@@ -40,7 +37,6 @@
   .sectionTitle {
     max-width: 650px;
     margin: 0;
-
     color: var(--color-white);
     font-family: var(--font-display);
     font-size: clamp(34px, 4vw, 52px);
@@ -56,7 +52,6 @@
   .sectionDescription {
     max-width: 460px;
     justify-self: end;
-
     color: rgba(255, 255, 255, 0.65);
     font-family: var(--font-body);
     font-size: 14px;
@@ -67,7 +62,6 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-
     width: 100%;
     min-width: 0;
   }
@@ -75,7 +69,6 @@
   .productLink {
     display: block;
     min-width: 0;
-
     color: inherit;
     text-decoration: none;
 
@@ -90,7 +83,6 @@
     position: relative;
     min-width: 0;
     overflow: hidden;
-
     background: var(--color-surface-dark-secondary);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-md);
@@ -98,10 +90,8 @@
 
   .productImage {
     position: relative;
-
     width: 100%;
     aspect-ratio: 4 / 3;
-
     overflow: hidden;
 
     img {
@@ -114,14 +104,12 @@
   .cardOverlay {
     position: absolute;
     inset: 0;
-
     background: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.02) 25%,
       rgba(0, 0, 0, 0.28) 55%,
       rgba(0, 0, 0, 0.91) 100%
     );
-
     pointer-events: none;
   }
 
@@ -131,7 +119,6 @@
     bottom: 18px;
     left: 18px;
     z-index: 1;
-
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
@@ -143,7 +130,6 @@
 
     h3 {
       margin: 0;
-
       color: var(--color-white);
       font-family: var(--font-display);
       font-size: clamp(16px, 1.5vw, 20px);
@@ -154,8 +140,7 @@
 
     p {
       margin-top: 7px;
-
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.86);
       font-family: var(--font-body);
       font-size: 12px;
       line-height: 1.6;
@@ -166,17 +151,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 35px;
     height: 35px;
     flex-shrink: 0;
-
     color: var(--color-white);
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 50%;
-
     font-size: 17px;
-
     transition:
       background var(--transition-normal),
       color var(--transition-normal),
@@ -195,15 +176,12 @@
     }
   }
 
-  // Coming Soon category without a cover image.
   .comingSoonVisual {
     position: absolute;
     inset: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background:
       radial-gradient(
         circle at center,
@@ -214,11 +192,9 @@
 
     span {
       padding: 10px 16px;
-
       color: var(--color-orange);
       border: 1px solid rgba(243, 107, 36, 0.5);
       border-radius: var(--radius-pill);
-
       font-family: var(--font-body);
       font-size: 10px;
       font-weight: 700;
@@ -229,7 +205,6 @@
   .comingSoonLabel {
     display: block;
     margin-bottom: 7px;
-
     color: var(--color-orange);
     font-family: var(--font-body);
     font-size: 9px;
@@ -237,7 +212,6 @@
     letter-spacing: 0.14em;
   }
 
-  // Fixed sixth card on the homepage.
   .exploreLink {
     display: block;
     min-width: 0;
@@ -246,10 +220,8 @@
   .exploreCard {
     display: flex;
     align-items: center;
-
     min-height: 100%;
     aspect-ratio: 4 / 3;
-
     background:
       radial-gradient(
         circle at 85% 15%,
@@ -257,9 +229,7 @@
         transparent 50%
       ),
       #191919;
-
     border: 1px solid rgba(243, 107, 36, 0.32);
-
     transition:
       transform var(--transition-normal),
       border-color var(--transition-normal),
@@ -268,18 +238,15 @@
 
   .exploreCardContent {
     position: relative;
-
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-
     width: 100%;
     padding: 28px;
   }
 
   .exploreEyebrow {
     margin-bottom: 18px;
-
     color: var(--color-orange);
     font-family: var(--font-body);
     font-size: 10px;
@@ -290,7 +257,6 @@
   .exploreCard h3 {
     max-width: 280px;
     margin: 0;
-
     color: var(--color-white);
     font-family: var(--font-display);
     font-size: clamp(22px, 2.3vw, 30px);
@@ -306,7 +272,6 @@
   .exploreCard p {
     max-width: 280px;
     margin-top: 15px;
-
     color: rgba(255, 255, 255, 0.68);
     font-family: var(--font-body);
     font-size: 13px;
@@ -317,17 +282,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 43px;
     height: 43px;
     margin-top: 22px;
-
     color: var(--color-charcoal);
     background: var(--color-orange);
     border-radius: 50%;
-
     font-size: 20px;
-
     transition: transform var(--transition-normal);
   }
 
@@ -344,13 +305,11 @@
 
   .emptyMessage {
     padding: 35px 0;
-
     color: rgba(255, 255, 255, 0.7);
     font-family: var(--font-body);
     font-size: 14px;
   }
 
-  // Laptop.
   @media (max-width: 1024px) {
     .sectionHeader {
       grid-template-columns: 1fr 0.8fr;
@@ -377,7 +336,6 @@
     }
   }
 
-  // Tablet.
   @media (max-width: 768px) {
     padding-block: 55px;
 
@@ -429,7 +387,6 @@
     }
   }
 
-  // Mobile.
   @media (max-width: 480px) {
     padding-block: 45px;
 

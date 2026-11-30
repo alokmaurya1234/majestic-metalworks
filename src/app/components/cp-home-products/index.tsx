@@ -9,7 +9,6 @@ import {
 } from "@/sanity/lib/catalogue";
 
 import { urlFor } from "@/sanity/lib/image";
-
 import styles from "./cpHomeProducts.module.scss";
 
 interface ProductItem {
@@ -27,9 +26,7 @@ interface CpHomeProductsProps {
 }
 
 const getCategoryHref = (slug: string) =>
-  `/catalogue?category=${encodeURIComponent(
-    slug
-  )}#catalogue-gallery-${slug}`;
+  `/catalogue?category=${encodeURIComponent(slug)}#catalogue-gallery-${encodeURIComponent(slug)}`;
 
 const CpHomeProducts = async ({
   showAllCategories = false,
@@ -86,10 +83,11 @@ const CpHomeProducts = async ({
 
             return (
               <Link
-                href={getCategoryHref(item.slug)}
-                className={styles.productLink}
                 key={item._id}
-                aria-label={`Explore ${item.title} catalogue`}
+                href={getCategoryHref(item.slug)}
+                scroll={true}
+                className={styles.productLink}
+                aria-label={`View ${item.title} images in the catalogue`}
               >
                 <article className={styles.productCard}>
                   <div className={styles.productImage}>
@@ -123,7 +121,6 @@ const CpHomeProducts = async ({
                         )}
 
                         <h3>{item.title}</h3>
-
                         <p>{item.description}</p>
                       </div>
 
@@ -143,6 +140,7 @@ const CpHomeProducts = async ({
           {!showAllCategories && (
             <Link
               href="/catalogue"
+              scroll={true}
               className={`${styles.productLink} ${styles.exploreLink}`}
               aria-label="Explore the complete catalogue"
             >

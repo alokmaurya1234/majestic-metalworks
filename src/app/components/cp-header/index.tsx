@@ -4,7 +4,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import styles from "./cpHeader.module.scss";
 
@@ -23,16 +23,31 @@ const navigation = [
   { label: "Contact", href: "/contact" },
 ];
 
-const CpHeader = () => {
+export default function CpHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "auto",
+    });
+  };
+
+  const handleNavigation = () => {
+    setIsMenuOpen(false);
+    scrollToTop();
+  };
+
+  useEffect(() => {
+    if (window.location.hash) return;
+
+    scrollToTop();
+  }, [pathname]);
 
   const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
+    if (href === "/") return pathname === "/";
 
     return pathname === href || pathname.startsWith(`${href}/`);
   };
@@ -43,12 +58,12 @@ const CpHeader = () => {
         className={styles.navbar}
         aria-label="Main navigation"
       >
-        {/* Company Logo Capsule */}
         <Link
           href="/"
+          scroll={true}
           className={styles.brand}
           aria-label="Majestic Metal Works Home"
-          onClick={closeMenu}
+          onClick={handleNavigation}
         >
           <Image
             src={COMPANY_LOGO_SRC}
@@ -60,26 +75,27 @@ const CpHeader = () => {
           />
         </Link>
 
-        {/* Desktop Navigation */}
         <div className={styles.desktopNavigation}>
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={closeMenu}
-              className={`${styles.navLink} ${
-                isActive(item.href) ? styles.active : ""
-              }`}
-              aria-current={
-                isActive(item.href) ? "page" : undefined
-              }
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) => {
+            const active = isActive(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                scroll={true}
+                onClick={handleNavigation}
+                className={`${styles.navLink} ${
+                  active ? styles.active : ""
+                }`}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Desktop Actions */}
         <div className={styles.actions}>
           <a
             href={`tel:${PHONE_NUMBER}`}
@@ -92,7 +108,8 @@ const CpHeader = () => {
 
           <Link
             href="/contact"
-            onClick={closeMenu}
+            scroll={true}
+            onClick={handleNavigation}
             className={styles.quoteButton}
           >
             Get a Quote
@@ -100,7 +117,6 @@ const CpHeader = () => {
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
         <button
           type="button"
           className={`${styles.menuToggle} ${
@@ -119,7 +135,6 @@ const CpHeader = () => {
         </button>
       </nav>
 
-      {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
         className={`${styles.mobileMenu} ${
@@ -127,22 +142,25 @@ const CpHeader = () => {
         }`}
         hidden={!isMenuOpen}
       >
-        {navigation.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={closeMenu}
-            className={`${styles.mobileNavLink} ${
-              isActive(item.href) ? styles.mobileActive : ""
-            }`}
-            aria-current={
-              isActive(item.href) ? "page" : undefined
-            }
-          >
-            {item.label}
-            <span aria-hidden="true">↗</span>
-          </Link>
-        ))}
+        {navigation.map((item) => {
+          const active = isActive(item.href);
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              scroll={true}
+              onClick={handleNavigation}
+              className={`${styles.mobileNavLink} ${
+                active ? styles.mobileActive : ""
+              }`}
+              aria-current={active ? "page" : undefined}
+            >
+              {item.label}
+              <span aria-hidden="true">↗</span>
+            </Link>
+          );
+        })}
 
         <a
           href={`tel:${PHONE_NUMBER}`}
@@ -153,7 +171,8 @@ const CpHeader = () => {
 
         <Link
           href="/contact"
-          onClick={closeMenu}
+          scroll={true}
+          onClick={handleNavigation}
           className={styles.mobileQuoteButton}
         >
           Get a Quote
@@ -162,6 +181,4 @@ const CpHeader = () => {
       </div>
     </header>
   );
-};
-
-export default CpHeader;
+}
