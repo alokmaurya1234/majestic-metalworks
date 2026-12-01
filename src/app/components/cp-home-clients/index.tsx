@@ -2,48 +2,49 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import styles from "./cpHomeClients.module.scss";
 
 interface ClientItem {
   id: string;
   name: string;
-  image: string;
-  imageAlt: string;
+  monogram: string;
+  category: string;
 }
 
 const clientItems: ClientItem[] = [
   {
     id: "itc",
     name: "ITC",
-    image: "/images/clients/itc.jpeg",
-    imageAlt: "Illustrative commercial architecture photograph",
+    monogram: "ITC",
+    category: "CORPORATE ASSOCIATION",
   },
   {
     id: "reliance",
     name: "Reliance Group",
-    image: "/images/clients/reliance-group1.jpeg",
-    imageAlt: "Illustrative industrial architecture photograph",
+    monogram: "R",
+    category: "CORPORATE ASSOCIATION",
   },
   {
     id: "nit-jalandhar",
     name: "NIT College Jalandhar",
-    image: "/images/clients/nit-college-jalandhar.jpeg",
-    imageAlt: "Illustrative educational campus photograph",
+    monogram: "NIT",
+    category: "INSTITUTIONAL ASSOCIATION",
   },
   {
-    id: "iit",
+    id: "iti",
     name: "ITI Mardi",
-    image: "/images/clients/iti.jpeg",
-    imageAlt: "Illustrative institutional architecture photograph",
+    monogram: "ITI",
+    category: "INSTITUTIONAL ASSOCIATION",
   },
   {
     id: "nivia-sports",
     name: "Nivia Sports",
-    image: "/images/clients/nivia-sports.avif",
-    imageAlt: "Illustrative sports facility photograph",
+    monogram: "N",
+    category: "CORPORATE ASSOCIATION",
   },
 ];
+
+const AUTO_SLIDE_INTERVAL = 3000;
 
 const positionClasses: Record<number, string> = {
   [-2]: styles.farLeft,
@@ -53,16 +54,13 @@ const positionClasses: Record<number, string> = {
   2: styles.farRight,
 };
 
-const AUTO_SLIDE_INTERVAL = 2000;
-
-const CpHomeClients = () => {
+export default function CpHomeClients() {
   const [activeIndex, setActiveIndex] = useState(0);
   const totalClients = clientItems.length;
 
-  // Automatically move the carousel from left to right.
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current - 1 + totalClients) % totalClients);
+      setActiveIndex((current) => (current + 1) % totalClients);
     }, AUTO_SLIDE_INTERVAL);
 
     return () => window.clearInterval(interval);
@@ -73,19 +71,16 @@ const CpHomeClients = () => {
   };
 
   const showPrevious = () => {
-    setActiveIndex((current) => (current - 1 + totalClients) % totalClients);
+    setActiveIndex(
+      (current) => (current - 1 + totalClients) % totalClients
+    );
   };
 
   const getRelativePosition = (index: number) => {
     let offset = index - activeIndex;
 
-    if (offset > 2) {
-      offset -= totalClients;
-    }
-
-    if (offset < -2) {
-      offset += totalClients;
-    }
+    if (offset > 2) offset -= totalClients;
+    if (offset < -2) offset += totalClients;
 
     return offset;
   };
@@ -110,15 +105,16 @@ const CpHomeClients = () => {
           </h2>
 
           <p className={styles.sectionDescription}>
-            A selection of organizations featured in Majestic Metal Works&apos;
-            existing client portfolio.
+            A selection of organisations featured in Majestic
+            Metal Works&apos; existing client portfolio.
           </p>
         </header>
 
         <div
           className={styles.carouselStage}
-          role="group"
-          aria-label="Client portfolio carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client portfolio"
         >
           {clientItems.map((client, index) => {
             const offset = getRelativePosition(index);
@@ -126,33 +122,42 @@ const CpHomeClients = () => {
 
             return (
               <button
-                type="button"
                 key={client.id}
+                type="button"
                 className={`${styles.clientCard} ${positionClasses[offset]}`}
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Show ${client.name}`}
                 aria-pressed={isActive}
+                tabIndex={isActive ? 0 : -1}
               >
-                <Image
-                  src={client.image}
-                  alt={client.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 72vw, (max-width: 1200px) 34vw, 330px"
-                  draggable={false}
-                />
+                <span className={styles.cardGraphic} aria-hidden="true">
+                  <span className={styles.graphicGrid} />
+                  <span className={styles.graphicRing} />
+                  <span className={styles.graphicLine} />
 
-                <span
-                  className={styles.cardOverlay}
-                  aria-hidden="true"
-                />
+                  <span className={styles.graphicMonogram}>
+                    {client.monogram}
+                  </span>
+
+                  <span className={styles.graphicCaption}>
+                    MAJESTIC METALWORKS
+                  </span>
+                </span>
+
+                <span className={styles.cardOverlay} aria-hidden="true" />
 
                 <span className={styles.cardContent}>
                   <span className={styles.cardLabel}>
-                    CLIENT PORTFOLIO
+                    {client.category}
                   </span>
 
                   <span className={styles.clientName}>
                     {client.name}
+                  </span>
+
+                  <span className={styles.cardBottomLine}>
+                    <span>CLIENT PORTFOLIO</span>
+                    <span>MM / 1990</span>
                   </span>
                 </span>
               </button>
@@ -167,18 +172,14 @@ const CpHomeClients = () => {
             onClick={showPrevious}
             aria-label="Previous client"
           >
-            <span aria-hidden="true">←</span>
+            ←
           </button>
 
-          <div
-            className={styles.pagination}
-            role="group"
-            aria-label="Select a client"
-          >
+          <div className={styles.pagination} role="group" aria-label="Select a client">
             {clientItems.map((client, index) => (
               <button
-                type="button"
                 key={client.id}
+                type="button"
                 className={`${styles.paginationItem} ${
                   activeIndex === index ? styles.paginationActive : ""
                 }`}
@@ -195,17 +196,10 @@ const CpHomeClients = () => {
             onClick={showNext}
             aria-label="Next client"
           >
-            <span aria-hidden="true">→</span>
+            →
           </button>
         </div>
-
-        {/* <p className={styles.imageNote}>
-          Client names are taken from the existing company website.
-          Photographs are temporary illustrative placeholders.
-        </p> */}
       </div>
     </section>
   );
-};
-
-export default CpHomeClients;
+}
